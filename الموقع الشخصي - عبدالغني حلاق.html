@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عبدالغني حلاق | الموقع الشخصي الرسمي</title>
+    
+    <!-- استيراد خط تجوال وكايرو من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- استيراد Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- استيراد مكتبة الأيقونات Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- إعدادات Tailwind المخصصة -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: {
+                            950: '#07090E',
+                            900: '#0B0F19',
+                            800: '#131A2A',
+                            700: '#1E293B',
+                        },
+                        gold: {
+                            400: '#FBBF24',
+                            500: '#D4AF37',
+                            600: '#B48E24',
+                        },
+                        royal: {
+                            400: '#60A5FA',
+                            500: '#3B82F6',
+                            600: '#2563EB',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* تنسيقات إضافية لتعزيز الجمالية والتأثيرات */
+        body {
+            background-color: #07090E;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+
+        /* تأثير التدرج النصي الذهبي */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #FDE68A 0%, #D4AF37 50%, #B48E24 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* تأثير التدرج الأزرق الذهبي */
+        .text-royal-gold {
+            background: linear-gradient(90deg, #D4AF37 0%, #60A5FA 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* تأثير الزجاج الداكن (Glassmorphism) */
+        .glass-card {
+            background: rgba(19, 26, 42, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(212, 175, 55, 0.45);
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px -15px rgba(212, 175, 55, 0.15);
+        }
+
+        /* حركات الظهور عند التمرير */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* شريط تمرير مخصص */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #07090E;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E293B;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold-500 selection:text-dark-950">
+
+    <!-- خلفية ضوئية جمالية ثابتة -->
+    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+        <div class="absolute -top-40 -right-40 w-96 h-96 bg-gold-500/10 rounded-full blur-3xl animate-pulse-slow"></div>
+        <div class="absolute top-1/2 -left-40 w-96 h-96 bg-royal-500/10 rounded-full blur-3xl animate-pulse-slow" style="animation-delay: 2s;"></div>
+        <div class="absolute -bottom-40 right-1/3 w-96 h-96 bg-gold-500/5 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- شريط التنقل العلوي -->
+    <header id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300 py-4 px-6 lg:px-12">
+        <div class="max-w-7xl mx-auto flex items-center justify-between glass-card rounded-2xl px-6 py-3">
+            <!-- الاسم / الشعار النصي -->
+            <a href="#home" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-500 to-royal-600 flex items-center justify-center text-dark-950 font-black text-xl shadow-lg shadow-gold-500/20 group-hover:scale-105 transition-transform">
+                    ع
+                </div>
+                <span class="text-xl md:text-2xl font-bold tracking-wide text-white group-hover:text-gold-400 transition-colors">
+                    عبدالغني حلاق
+                </span>
+            </a>
+
+            <!-- روابط التنقل للشاشات الكبيرة -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-300">
+                <a href="#home" class="hover:text-gold-400 transition-colors py-1">الرئيسية</a>
+                <a href="#about" class="hover:text-gold-400 transition-colors py-1">نبذة عني</a>
+                <a href="#skills" class="hover:text-gold-400 transition-colors py-1">الخبرات</a>
+                <a href="#projects" class="hover:text-gold-400 transition-colors py-1">الأعمال والمشاريع</a>
+                <a href="#contact" class="px-5 py-2.5 rounded-xl bg-gradient-to-l from-gold-500 to-gold-600 text-dark-950 font-bold hover:shadow-lg hover:shadow-gold-500/25 transition-all transform hover:-translate-y-0.5">
+                    تواصل معي
+                </a>
+            </nav>
+
+            <!-- زر القائمة للهواتف -->
+            <button id="mobile-menu-btn" aria-label="القائمة" class="md:hidden p-2 rounded-xl text-slate-200 hover:bg-dark-800 hover:text-gold-400 transition-colors">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- القائمة المنسدلة للهواتف -->
+        <div id="mobile-menu" class="hidden md:hidden mt-3 max-w-7xl mx-auto glass-card rounded-2xl p-6 flex flex-col gap-4 text-center font-semibold">
+            <a href="#home" class="mobile-link py-2 text-slate-200 hover:text-gold-400 transition-colors">الرئيسية</a>
+            <a href="#about" class="mobile-link py-2 text-slate-200 hover:text-gold-400 transition-colors">نبذة عني</a>
+            <a href="#skills" class="mobile-link py-2 text-slate-200 hover:text-gold-400 transition-colors">الخبرات</a>
+            <a href="#projects" class="mobile-link py-2 text-slate-200 hover:text-gold-400 transition-colors">الأعمال والمشاريع</a>
+            <a href="#contact" class="mobile-link py-3 rounded-xl bg-gradient-to-l from-gold-500 to-gold-600 text-dark-950 font-bold">
+                تواصل معي
+            </a>
+        </div>
+    </header>
+
+    <!-- القسم الرئيسي (Hero Section) -->
+    <main class="relative z-10">
+        <section id="home" class="min-h-screen flex items-center pt-28 pb-16 px-6 lg:px-12">
+            <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- النص الترحيبي -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-right">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-dark-800/80 border border-gold-500/30 text-gold-400 text-sm font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-gold-400 animate-ping"></span>
+                        <span>أهلاً بك في مساحتي الرقمية الخاصة</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-7xl font-black leading-tight text-white">
+                        أنا <span class="text-gold-gradient block sm:inline mt-2 sm:mt-0">عبدالغني حلاق</span>
+                    </h1>
+
+                    <p class="text-xl sm:text-2xl font-bold text-royal-400">
+                        صانع حلول رقمية &bull; مصمم تجارب إبداعية &bull; مستشار تطوير
+                    </p>
+
+                    <p class="text-slate-400 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        أجمع بين الدقة التقنية واللمسة الفنية لبناء مشاريع رقمية متكاملة تترك أثراً حقيقياً. أؤمن بأن البساطة والابتكار هما مفتاح التميز في كل عمل أقدمه.
+                    </p>
+
+                    <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-4">
+                        <a href="#projects" class="px-8 py-4 rounded-2xl bg-gradient-to-l from-gold-500 to-gold-600 text-dark-950 font-bold text-base hover:shadow-xl hover:shadow-gold-500/20 transition-all transform hover:-translate-y-1 flex items-center gap-2">
+                            <span>استكشف أعمالي</span>
+                            <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#contact" class="px-8 py-4 rounded-2xl glass-card text-white font-bold text-base hover:border-royal-400 transition-all transform hover:-translate-y-1 flex items-center gap-2">
+                            <span>تواصل مباشر</span>
+                            <i data-lucide="send" class="w-4 h-4 text-royal-400"></i>
+                        </a>
+                    </div>
+
+                    <!-- إحصائيات سريعة -->
+                    <div class="pt-8 grid grid-cols-3 gap-4 border-t border-slate-800/80 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-black text-gold-400">+35</div>
+                            <div class="text-xs sm:text-sm text-slate-400 mt-1">مشروع منجز</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-black text-royal-400">+5</div>
+                            <div class="text-xs sm:text-sm text-slate-400 mt-1">سنوات خبرة</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-black text-white">100%</div>
+                            <div class="text-xs sm:text-sm text-slate-400 mt-1">التزام وجودة</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- البطاقة البصرية التفاعلية -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-md animate-float">
+                        <!-- هالة ضوئية خلفية -->
+                        <div class="absolute -inset-1 bg-gradient-to-tr from-gold-500 via-royal-500 to-gold-400 rounded-3xl blur-xl opacity-30"></div>
+                        
+                        <!-- إطار البطاقة -->
+                        <div class="relative glass-card rounded-3xl p-8 border border-gold-500/30 text-center space-y-6">
+                            <!-- رمز تعبيري أنيق -->
+                            <div class="w-28 h-28 mx-auto rounded-3xl bg-gradient-to-br from-dark-800 to-dark-950 border-2 border-gold-500/50 flex items-center justify-center shadow-2xl relative">
+                                <span class="text-4xl font-black text-gold-gradient">ع.ح</span>
+                                <span class="absolute -bottom-2 -right-2 w-8 h-8 rounded-xl bg-royal-500 flex items-center justify-center text-white shadow-lg">
+                                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                                </span>
+                            </div>
+
+                            <div>
+                                <h2 class="text-2xl font-bold text-white">عبدالغني حلاق</h2>
+                                <p class="text-sm text-gold-400 mt-1">رؤية إبداعية وتنفيذ احترافي</p>
+                            </div>
+
+                            <div class="space-y-3 text-right bg-dark-950/60 p-5 rounded-2xl border border-slate-800">
+                                <div class="flex items-center justify-between text-sm">
+                                    <span class="text-slate-400">التخصص:</span>
+                                    <span class="text-white font-semibold">تطوير وتصميم رقمي</span>
+                                </div>
+                                <div class="flex items-center justify-between text-sm">
+                                    <span class="text-slate-400">الحالة:</span>
+                                    <span class="text-emerald-400 font-semibold flex items-center gap-1.5">
+                                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                        متاح للمشاريع الجديدة
+                                    </span>
+                                </div>
+                                <div class="flex items-center justify-between text-sm">
+                                    <span class="text-slate-400">اللغة:</span>
+                                    <span class="text-royal-400 font-semibold">العربية / الإنجليزية</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- قسم نبذة عني (About Section) -->
+        <section id="about" class="py-24 px-6 lg:px-12 relative">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                    <span class="text-gold-400 font-bold text-sm tracking-wider uppercase">تعرّف عليّ عن قرب</span>
+                    <h2 class="text-3xl sm:text-4xl font-black text-white mt-2">نبذة عن <span class="text-gold-gradient">عبدالغني حلاق</span></h2>
+                    <div class="w-20 h-1.5 bg-gradient-to-l from-gold-500 to-royal-500 mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="glass-card rounded-3xl p-8 sm:p-10 space-y-6 reveal">
+                        <h3 class="text-2xl font-bold text-white flex items-center gap-3">
+                            <i data-lucide="user-check" class="w-7 h-7 text-gold-400"></i>
+                            <span>شغف مستمر بالابتكار والتميز</span>
+                        </h3>
+                        <p class="text-slate-300 leading-relaxed text-base sm:text-lg">
+                            مرحباً، أنا <strong class="text-gold-400">عبدالغني حلاق</strong>. أسعى دائماً لتحويل الأفكار الطموحة إلى واقع ملموس يتميز بالأناقة والكفاءة. أركز في عملي على بناء تجارب مستخدم استثنائية تجمع بين الجمال البصري والأداء السلس.
+                        </p>
+                        <p class="text-slate-400 leading-relaxed text-base">
+                            أؤمن بأن كل مشروع هو قصة نجاح جديدة تستحق الاهتمام بأدق التفاصيل، بدءاً من التخطيط الاستراتيجي وحتى الإطلاق النهائي، مع الحرص الدائم على مواكبة أحدث التقنيات والمعايير العالمية.
+                        </p>
+                    </div>
+
+                    <div id="skills" class="grid grid-cols-1 sm:grid-cols-2 gap-6 reveal">
+                        <!-- بطاقة ميزة 1 -->
+                        <div class="glass-card rounded-2xl p-6 space-y-3">
+                            <div class="w-12 h-12 rounded-xl bg-gold-500/10 border border-gold-500/30 flex items-center justify-center text-gold-400">
+                                <i data-lucide="layout" class="w-6 h-6"></i>
+                            </div>
+                            <h4 class="text-lg font-bold text-white">تصميم واجهات عصرية</h4>
+                            <p class="text-sm text-slate-400 leading-relaxed">
+                                تصميم واجهات مستخدم جذابة وسهلة الاستخدام تراعي الهوية البصرية وتجربة الزائر.
+                            </p>
+                        </div>
+
+                        <!-- بطاقة ميزة 2 -->
+                        <div class="glass-card rounded-2xl p-6 space-y-3">
+                            <div class="w-12 h-12 rounded-xl bg-royal-500/10 border border-royal-500/30 flex items-center justify-center text-royal-400">
+                                <i data-lucide="code-2" class="w-6 h-6"></i>
+                            </div>
+                            <h4 class="text-lg font-bold text-white">تطوير وبرمجة متكاملة</h4>
+                            <p class="text-sm text-slate-400 leading-relaxed">
+                                بناء مواقع وتطبيقات ويب سريعة، آمنة، ومتجاوبة مع كافة أحجام الشاشات.
+                            </p>
+                        </div>
+
+                        <!-- بطاقة ميزة 3 -->
+                        <div class="glass-card rounded-2xl p-6 space-y-3">
+                            <div class="w-12 h-12 rounded-xl bg-royal-500/10 border border-royal-500/30 flex items-center justify-center text-royal-400">
+                                <i data-lucide="zap" class="w-6 h-6"></i>
+                            </div>
+                            <h4 class="text-lg font-bold text-white">أداء فائق السرعة</h4>
+                            <p class="text-sm text-slate-400 leading-relaxed">
+                                تحسين الكود والموارد لضمان تحميل فوري وتجربة تصفح سلسة دون أي تأخير.
+                            </p>
+                        </div>
+
+                        <!-- بطاقة ميزة 4 -->
+                        <div class="glass-card rounded-2xl p-6 space-y-3">
+                            <div class="w-12 h-12 rounded-xl bg-gold-500/10 border border-gold-500/30 flex items-center justify-center text-gold-400">
+                                <i data-lucide="shield-check" class="w-6 h-6"></i>
+                            </div>
+                            <h4 class="text-lg font-bold text-white">استشارات وحلول ذكية</h4>
+                            <p class="text-sm text-slate-400 leading-relaxed">
+                                تقديم رؤى تقنية وإبداعية تساعد في نمو المشاريع وتحقيق أهدافها بكفاءة.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم المشاريع والأعمال (Projects Section) -->
+        <section id="projects" class="py-24 px-6 lg:px-12 bg-dark-900/40">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6 reveal">
+                    <div>
+                        <span class="text-royal-400 font-bold text-sm tracking-wider">معرض الإنجازات</span>
+                        <h2 class="text-3xl sm:text-4xl font-black text-white mt-2">مشاريع وأعمال مختارة</h2>
+                    </div>
+                    
+                    <!-- أزرار تصفية المشاريع -->
+                    <div class="flex flex-wrap gap-2" id="project-filters">
+                        <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-sm font-bold bg-gold-500 text-dark-950 transition-all">الكل</button>
+                        <button data-filter="web" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold glass-card text-slate-300 hover:text-white transition-all">مواقع ويب</button>
+                        <button data-filter="design" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold glass-card text-slate-300 hover:text-white transition-all">تصميم وهوية</button>
+                        <button data-filter="app" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold glass-card text-slate-300 hover:text-white transition-all">منصات تفاعلية</button>
+                    </div>
+                </div>
+
+                <!-- شبكة المشاريع -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-grid">
+                    
+                    <!-- مشروع 1 -->
+                    <article class="project-card glass-card rounded-3xl overflow-hidden flex flex-col justify-between reveal" data-category="web">
+                        <div>
+                            <div class="h-48 bg-gradient-to-br from-dark-800 via-royal-900/40 to-dark-950 p-6 flex items-center justify-center relative overflow-hidden group">
+                                <div class="w-16 h-16 rounded-2xl bg-gold-500/20 border border-gold-500/40 flex items-center justify-center text-gold-400 group-hover:scale-110 transition-transform">
+                                    <i data-lucide="globe" class="w-8 h-8"></i>
+                                </div>
+                                <span class="absolute top-4 right-4 px-3 py-1 rounded-lg bg-dark-950/80 text-gold-400 text-xs font-bold border border-gold-500/20">موقع ويب</span>
+                            </div>
+                            <div class="p-6 space-y-3">
+                                <h3 class="text-xl font-bold text-white">منصة الأعمال الذكية</h3>
+                                <p class="text-sm text-slate-400 leading-relaxed">
+                                    بوابة إلكترونية متكاملة لإدارة المشاريع وعرض الخدمات بأسلوب عصري وتجربة مستخدم سلسة.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-slate-800/60">
+                            <span class="text-xs text-royal-400 font-semibold">تصميم وتطوير</span>
+                            <button onclick="openProjectModal('منصة الأعمال الذكية', 'تم تطوير هذه المنصة لتكون واجهة رقمية متكاملة تجمع بين سرعة الأداء وسهولة التنقل، مع لوحة تحكم مرنة وتصميم متجاوب بالكامل لجميع الأجهزة.')" class="text-sm font-bold text-gold-400 hover:text-gold-300 flex items-center gap-1 transition-colors">
+                                <span>التفاصيل</span>
+                                <i data-lucide="arrow-up-left" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- مشروع 2 -->
+                    <article class="project-card glass-card rounded-3xl overflow-hidden flex flex-col justify-between reveal" data-category="design">
+                        <div>
+                            <div class="h-48 bg-gradient-to-br from-dark-800 via-gold-900/20 to-dark-950 p-6 flex items-center justify-center relative overflow-hidden group">
+                                <div class="w-16 h-16 rounded-2xl bg-royal-500/20 border border-royal-500/40 flex items-center justify-center text-royal-400 group-hover:scale-110 transition-transform">
+                                    <i data-lucide="palette" class="w-8 h-8"></i>
+                                </div>
+                                <span class="absolute top-4 right-4 px-3 py-1 rounded-lg bg-dark-950/80 text-royal-400 text-xs font-bold border border-royal-500/20">تصميم وهوية</span>
+                            </div>
+                            <div class="p-6 space-y-3">
+                                <h3 class="text-xl font-bold text-white">نظام الهوية البصرية الفاخرة</h3>
+                                <p class="text-sm text-slate-400 leading-relaxed">
+                                    تصميم نظام بصري متكامل يعتمد على التناغم اللوني والخطوط العربية الأصيلة بروح حديثة.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-slate-800/60">
+                            <span class="text-xs text-gold-400 font-semibold">هوية بصرية</span>
+                            <button onclick="openProjectModal('نظام الهوية البصرية الفاخرة', 'مشروع بناء هوية بصرية شاملة تتضمن الشعار، دليل الألوان، الخطوط المعتمدة، ونماذج العرض الرقمي والمطبوع بأعلى معايير الدقة.')" class="text-sm font-bold text-gold-400 hover:text-gold-300 flex items-center gap-1 transition-colors">
+                                <span>التفاصيل</span>
+                                <i data-lucide="arrow-up-left" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- مشروع 3 -->
+                    <article class="project-card glass-card rounded-3xl overflow-hidden flex flex-col justify-between reveal" data-category="app">
+                        <div>
+                            <div class="h-48 bg-gradient-to-br from-dark-800 via-royal-900/40 to-dark-950 p-6 flex items-center justify-center relative overflow-hidden group">
+                                <div class="w-16 h-16 rounded-2xl bg-gold-500/20 border border-gold-500/40 flex items-center justify-center text-gold-400 group-hover:scale-110 transition-transform">
+                                    <i data-lucide="layers" class="w-8 h-8"></i>
+                                </div>
+                                <span class="absolute top-4 right-4 px-3 py-1 rounded-lg bg-dark-950/80 text-gold-400 text-xs font-bold border border-gold-500/20">منصة تفاعلية</span>
+                            </div>
+                            <div class="p-6 space-y-3">
+                                <h3 class="text-xl font-bold text-white">لوحة البيانات التحليلية</h3>
+                                <p class="text-sm text-slate-400 leading-relaxed">
+                                    واجهة تفاعلية لعرض الإحصائيات والبيانات بشكل مرئي واضح يساعد في اتخاذ القرارات بسرعة.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-slate-800/60">
+                            <span class="text-xs text-royal-400 font-semibold">تطوير واجهات</span>
+                            <button onclick="openProjectModal('لوحة البيانات التحليلية', 'تطبيق ويب تفاعلي لعرض المؤشرات الحيوية والتقارير الدورية برسوم بيانية سلسة وتصميم ليلي مريح للعين.')" class="text-sm font-bold text-gold-400 hover:text-gold-300 flex items-center gap-1 transition-colors">
+                                <span>التفاصيل</span>
+                                <i data-lucide="arrow-up-left" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم التواصل (Contact Section) -->
+        <section id="contact" class="py-24 px-6 lg:px-12">
+            <div class="max-w-5xl mx-auto">
+                <div class="glass-card rounded-3xl p-8 sm:p-12 border border-gold-500/25 reveal">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                        
+                        <!-- معلومات التواصل -->
+                        <div class="lg:col-span-5 space-y-6">
+                            <div>
+                                <span class="text-gold-400 font-bold text-sm">لنبدأ العمل معاً</span>
+                                <h2 class="text-3xl font-black text-white mt-2">تواصل مع <span class="text-gold-gradient">عبدالغني حلاق</span></h2>
+                            </div>
+                            <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+                                هل لديك فكرة مشروع، استفسار، أو رغبة في التعاون؟ يسعدني استقبال رسالتك والرد عليها في أقرب وقت ممكن.
+                            </p>
+
+                            <div class="space-y-4 pt-2">
+                                <div class="flex items-center gap-4 p-4 rounded-2xl bg-dark-950/60 border border-slate-800">
+                                    <div class="w-10 h-10 rounded-xl bg-gold-500/10 text-gold-400 flex items-center justify-center shrink-0">
+                                        <i data-lucide="mail" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs text-slate-400">البريد الإلكتروني</div>
+                                        <div class="text-sm font-bold text-white select-all" dir="ltr">contact@abdulghanihallaq.com</div>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center gap-4 p-4 rounded-2xl bg-dark-950/60 border border-slate-800">
+                                    <div class="w-10 h-10 rounded-xl bg-royal-500/10 text-royal-400 flex items-center justify-center shrink-0">
+                                        <i data-lucide="clock" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs text-slate-400">أوقات الاستجابة</div>
+                                        <div class="text-sm font-bold text-white">خلال 24 ساعة</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- نموذج المراسلة -->
+                        <div class="lg:col-span-7">
+                            <form id="contact-form" class="space-y-4">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="sender-name" class="block text-sm font-semibold text-slate-300 mb-2">الاسم الكامل</label>
+                                        <input type="text" id="sender-name" required placeholder="أدخل اسمك هنا" class="w-full px-4 py-3.5 rounded-xl bg-dark-950/80 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-gold-500 transition-colors">
+                                    </div>
+                                    <div>
+                                        <label for="sender-email" class="block text-sm font-semibold text-slate-300 mb-2">البريد الإلكتروني</label>
+                                        <input type="email" id="sender-email" required placeholder="example@domain.com" class="w-full px-4 py-3.5 rounded-xl bg-dark-950/80 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-gold-500 transition-colors">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="message-subject" class="block text-sm font-semibold text-slate-300 mb-2">موضوع الرسالة</label>
+                                    <input type="text" id="message-subject" required placeholder="عن ماذا تود التحدث؟" class="w-full px-4 py-3.5 rounded-xl bg-dark-950/80 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-gold-500 transition-colors">
+                                </div>
+
+                                <div>
+                                    <label for="message-body" class="block text-sm font-semibold text-slate-300 mb-2">نص الرسالة</label>
+                                    <textarea id="message-body" rows="4" required placeholder="اكتب تفاصيل رسالتك هنا..." class="w-full px-4 py-3.5 rounded-xl bg-dark-950/80 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-gold-500 transition-colors resize-none"></textarea>
+                                </div>
+
+                                <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-l from-gold-500 to-gold-600 text-dark-950 font-bold text-base hover:shadow-lg hover:shadow-gold-500/25 transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                                    <span>إرسال الرسالة</span>
+                                    <i data-lucide="send" class="w-5 h-5"></i>
+                                </button>
+                            </form>
+
+                            <!-- رسالة تأكيد الإرسال المخصصة -->
+                            <div id="form-feedback" class="hidden mt-4 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-sm font-semibold text-center">
+                                تم استلام رسالتك بنجاح! شكراً لتواصلك مع عبدالغني حلاق.
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- تذييل الصفحة (Footer) - خالٍ من أي شعارات أو روابط خارجية -->
+    <footer class="relative z-10 border-t border-slate-800/80 bg-dark-950/90 py-8 px-6 text-center">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="text-lg font-bold text-gold-gradient">
+                عبدالغني حلاق
+            </div>
+            <p class="text-sm text-slate-400">
+                جميع الحقوق محفوظة &copy; <span id="current-year"></span> عبدالغني حلاق
+            </p>
+            <a href="#home" class="p-2.5 rounded-xl glass-card text-gold-400 hover:bg-gold-500 hover:text-dark-950 transition-all" aria-label="العودة للأعلى">
+                <i data-lucide="arrow-up" class="w-5 h-5"></i>
+            </a>
+        </div>
+    </footer>
+
+    <!-- نافذة منبثقة لعرض تفاصيل المشروع (Modal) -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-dark-950/80 backdrop-blur-sm">
+        <div class="glass-card rounded-3xl max-w-lg w-full p-8 border border-gold-500/40 space-y-6 transform transition-all">
+            <div class="flex items-center justify-between">
+                <h3 id="modal-title" class="text-2xl font-bold text-gold-400">عنوان المشروع</h3>
+                <button onclick="closeProjectModal()" class="p-2 rounded-xl bg-dark-800 text-slate-400 hover:text-white transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <p id="modal-desc" class="text-slate-300 leading-relaxed text-base">
+                وصف المشروع...
+            </p>
+            <div class="pt-2 flex justify-end">
+                <button onclick="closeProjectModal()" class="px-6 py-2.5 rounded-xl bg-gold-500 text-dark-950 font-bold hover:bg-gold-400 transition-colors">
+                    إغلاق
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- الأكواد البرمجية التفاعلية -->
+    <script>
+        // تفعيل أيقونات Lucide
+        lucide.createIcons();
+
+        // تحديث السنة تلقائياً في التذييل
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // التحكم في قائمة الهواتف
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // تصفية المشاريع حسب التصنيف
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // إزالة التفعيل عن جميع الأزرار
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-gold-500', 'text-dark-950');
+                    b.classList.add('glass-card', 'text-slate-300');
+                });
+                // تفعيل الزر المختار
+                btn.classList.remove('glass-card', 'text-slate-300');
+                btn.classList.add('bg-gold-500', 'text-dark-950');
+
+                const filter = btn.getAttribute('data-filter');
+
+                projectCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // التحكم في النافذة المنبثقة لتفاصيل المشاريع
+        const modal = document.getElementById('project-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalDesc = document.getElementById('modal-desc');
+
+        function openProjectModal(title, description) {
+            modalTitle.textContent = title;
+            modalDesc.textContent = description;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProjectModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // إغلاق النافذة عند النقر خارجها
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeProjectModal();
+            }
+        });
+
+        // معالجة نموذج التواصل
+        const contactForm = document.getElementById('contact-form');
+        const formFeedback = document.getElementById('form-feedback');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            formFeedback.classList.remove('hidden');
+            contactForm.reset();
+            setTimeout(() => {
+                formFeedback.classList.add('hidden');
+            }, 5000);
+        });
+
+        // حركات الظهور التدريجي عند التمرير (Scroll Reveal)
+        function revealOnScroll() {
+            const reveals = document.querySelectorAll('.reveal');
+            const windowHeight = window.innerHeight;
+            const elementVisible = 80;
+
+            reveals.forEach(el => {
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < windowHeight - elementVisible) {
+                    el.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+    </script>
+</body>
+</html>
